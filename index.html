@@ -65,6 +65,19 @@
       }
       .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: 14px; }
       .nav-links a:hover { color: var(--text); }
+      .beta-pill {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid rgba(255, 195, 91, .35);
+        border-radius: 999px;
+        background: rgba(255, 178, 64, .1);
+        color: #ffd28b;
+        padding: 6px 10px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
       .hero {
         min-height: 650px;
         display: grid;
@@ -115,6 +128,17 @@
       .button.secondary { border: 1px solid var(--line); background: rgba(255,255,255,.025); }
       .button.secondary:hover { border-color: rgba(127,231,175,.35); background: rgba(127,231,175,.05); }
       .platform-note { margin-top: 14px; color: #737e76; font-size: 12px; }
+      .beta-warning {
+        max-width: 610px;
+        margin-top: 24px;
+        border-left: 2px solid #e8ad58;
+        background: rgba(232, 173, 88, .07);
+        color: #c4b8a5;
+        padding: 12px 14px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .beta-warning strong { color: #ffd28b; }
       .preview {
         position: relative;
         min-height: 520px;
@@ -181,6 +205,18 @@
       .feature-num { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
       .feature h2 { margin: 28px 0 8px; font-family: "Manrope", sans-serif; font-size: 20px; }
       .feature p { margin: 0; color: var(--muted); line-height: 1.65; }
+      .downloads { padding: 0 0 90px; scroll-margin-top: 28px; }
+      .section-heading { margin-bottom: 22px; }
+      .section-heading h2 { margin: 12px 0 8px; font-family: "Manrope", sans-serif; font-size: clamp(30px, 4vw, 44px); letter-spacing: -.04em; }
+      .section-heading p { max-width: 670px; margin: 0; color: var(--muted); line-height: 1.6; }
+      .download-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .download-card { display: flex; flex-direction: column; min-height: 220px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.025); padding: 22px; }
+      .download-card h3 { margin: 0; font-family: "Manrope", sans-serif; font-size: 20px; }
+      .download-card p { margin: 7px 0 20px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+      .download-card .button { margin-top: auto; min-height: 48px; }
+      .download-card .button[aria-disabled="true"] { cursor: wait; opacity: .58; }
+      .download-state { min-height: 17px; margin-top: 10px; color: #7b867e; font-size: 11px; }
+      .release-link { display: inline-block; margin-top: 18px; color: var(--green); font-size: 13px; font-weight: 700; }
       footer { border-top: 1px solid var(--line); padding-block: 28px; color: #7b867e; font-size: 13px; }
       footer .shell { display: flex; justify-content: space-between; gap: 20px; }
       @media (max-width: 900px) {
@@ -205,6 +241,7 @@
         <a class="brand" href="#" aria-label="GPJ Short Studio home"><span class="mark">GPJ</span><span>Short Studio</span></a>
         <div class="nav-links">
           <a href="#features">Features</a>
+          <a href="#downloads">Downloads</a>
           <a href="https://github.com/Sofiane2025-15/gpj-short-studio">Source</a>
           <a href="https://github.com/Sofiane2025-15/gpj-short-studio/releases/latest">Releases</a>
         </div>
@@ -213,15 +250,17 @@
         <section class="hero">
           <div>
             <span class="eyebrow">Long-form to vertical</span>
+            <span class="beta-pill" style="margin-left:8px">Beta · Early Access</span>
             <h1>Every event.<br/><span class="gradient">One perfect recap.</span></h1>
             <p class="lede">Find the strongest moments across a full event, shape their rhythm, and export polished 9:16 recaps with local AI and GPU-ready rendering.</p>
             <div class="actions">
-              <a class="button primary" href="https://github.com/Sofiane2025-15/gpj-short-studio/releases/latest">
-                <span>Download for Windows</span><span>↗</span>
+              <a class="button primary" href="#downloads">
+                <span>Choose your download</span><span>↓</span>
               </a>
               <a class="button secondary" href="https://github.com/Sofiane2025-15/gpj-short-studio">View source</a>
             </div>
-            <p class="platform-note">Windows installer · macOS builds via GitHub Releases · No account required</p>
+            <p class="platform-note">Free public downloads for Windows and macOS · No account required</p>
+            <div class="beta-warning"><strong>Beta software — not yet a stable release.</strong> You may encounter bugs or incomplete features. Keep your original video files and back up important work.</div>
           </div>
           <div class="preview" aria-label="GPJ Short Studio product preview">
             <div class="preview-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
@@ -233,10 +272,90 @@
           <article class="feature"><span class="feature-num">02 / LOCAL AI</span><h2>Private by design</h2><p>Run downloaded local models and offline loudness analysis on your own computer.</p></article>
           <article class="feature"><span class="feature-num">03 / EXPORT</span><h2>GPU-ready output</h2><p>Render 1080×1920 vertical videos with hardware encoders and a reliable CPU fallback.</p></article>
         </section>
+        <section class="downloads" id="downloads">
+          <div class="section-heading">
+            <span class="beta-pill">Version <span id="release-version" style="margin-left:5px">checking…</span></span>
+            <h2>Get Short Studio</h2>
+            <p>Choose your computer below. Downloads are hosted on GitHub Releases and do not require a GitHub account.</p>
+          </div>
+          <div class="download-grid">
+            <article class="download-card">
+              <h3>Windows</h3>
+              <p>64-bit installer for Windows 10 and 11.</p>
+              <a class="button primary" id="download-windows" href="https://github.com/Sofiane2025-15/gpj-short-studio/releases/latest" aria-disabled="true">Loading Windows download…</a>
+              <div class="download-state" id="windows-state" aria-live="polite">Checking latest release…</div>
+            </article>
+            <article class="download-card">
+              <h3>macOS · Apple Silicon</h3>
+              <p>DMG installer for M-series Macs (arm64).</p>
+              <a class="button secondary" id="download-mac-arm" href="https://github.com/Sofiane2025-15/gpj-short-studio/releases/latest" aria-disabled="true">Checking Mac download…</a>
+              <div class="download-state" id="mac-arm-state" aria-live="polite">Checking latest release…</div>
+            </article>
+            <article class="download-card">
+              <h3>macOS · Intel</h3>
+              <p>DMG installer for Intel-based Macs (x64).</p>
+              <a class="button secondary" id="download-mac-intel" href="https://github.com/Sofiane2025-15/gpj-short-studio/releases/latest" aria-disabled="true">Checking Mac download…</a>
+              <div class="download-state" id="mac-intel-state" aria-live="polite">Checking latest release…</div>
+            </article>
+          </div>
+          <a class="release-link" id="all-releases" href="https://github.com/Sofiane2025-15/gpj-short-studio/releases">Browse all releases and release notes →</a>
+        </section>
       </main>
     </div>
     <footer>
       <div class="shell"><span>© 2026 GPJ Short Studio</span><span>Built for events, stories, and standout moments.</span></div>
     </footer>
+    <script>
+      (() => {
+        const repository = "Sofiane2025-15/gpj-short-studio";
+        const releasesUrl = `https://github.com/${repository}/releases`;
+        const latestUrl = `https://api.github.com/repos/${repository}/releases/latest`;
+        const slots = [
+          { id: "download-windows", state: "windows-state", match: (name) => /^GPJ-Short-Studio-Setup-.*-x64\.exe$/i.test(name), ready: "Download Windows installer", missing: "Windows installer not available yet" },
+          { id: "download-mac-arm", state: "mac-arm-state", match: (name) => /^GPJ-Short-Studio-.*-arm64\.dmg$/i.test(name), ready: "Download for Apple Silicon", missing: "Apple Silicon build not available yet" },
+          { id: "download-mac-intel", state: "mac-intel-state", match: (name) => /^GPJ-Short-Studio-.*-x64\.dmg$/i.test(name), ready: "Download for Intel Mac", missing: "Intel Mac build not available yet" },
+        ];
+        document.getElementById("all-releases").href = releasesUrl;
+
+        fetch(latestUrl, { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" })
+          .then((response) => {
+            if (!response.ok) throw new Error("Release check unavailable");
+            return response.json();
+          })
+          .then((release) => {
+            const tag = typeof release.tag_name === "string" ? release.tag_name : "";
+            document.getElementById("release-version").textContent = tag || "latest";
+            if (typeof release.html_url === "string" && release.html_url.startsWith("https://github.com/")) {
+              document.getElementById("all-releases").href = release.html_url;
+            }
+            const assets = Array.isArray(release.assets) ? release.assets : [];
+            for (const slot of slots) {
+              const link = document.getElementById(slot.id);
+              const state = document.getElementById(slot.state);
+              const asset = assets.find((item) => typeof item.name === "string" && slot.match(item.name) && typeof item.browser_download_url === "string");
+              if (asset) {
+                link.href = asset.browser_download_url;
+                link.textContent = slot.ready;
+                link.removeAttribute("aria-disabled");
+                state.textContent = `${asset.name} · ${(asset.size / 1024 / 1024).toFixed(0)} MB`;
+              } else {
+                link.textContent = slot.missing;
+                link.href = releasesUrl;
+                state.textContent = "Check releases for platform availability.";
+              }
+            }
+          })
+          .catch(() => {
+            document.getElementById("release-version").textContent = "release page";
+            for (const slot of slots) {
+              const link = document.getElementById(slot.id);
+              link.href = releasesUrl;
+              link.textContent = "Open GitHub Releases";
+              link.removeAttribute("aria-disabled");
+              document.getElementById(slot.state).textContent = "Could not check downloads automatically.";
+            }
+          });
+      })();
+    </script>
   </body>
 </html>

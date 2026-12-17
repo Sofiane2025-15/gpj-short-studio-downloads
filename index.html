@@ -255,6 +255,121 @@
       .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
       .footer-links { display: flex; gap: 18px; }
       .footer-links a:hover { color: var(--ink); }
+      .shell { width: min(1240px, calc(100% - 56px)); }
+      .site-header { height: 78px; }
+      .brand-mark { border-radius: 13px; box-shadow: inset 0 0 0 1px rgba(201,242,122,.16); }
+      .nav-links { gap: 28px; }
+      .header-cta { padding: 11px 17px; border-radius: 999px; }
+      .hero {
+        min-height: 600px;
+        grid-template-columns: .9fr 1.1fr;
+        gap: 42px;
+        padding: 64px 58px 56px;
+        border: 1px solid #e8ede5;
+        border-radius: 30px;
+        background:
+          radial-gradient(ellipse at 86% 22%, rgba(201, 242, 122, .16), transparent 34%),
+          linear-gradient(135deg, #fff 0%, #fbfcf9 58%, #f5f8f1 100%);
+        color: var(--ink);
+        box-shadow: 0 30px 90px rgba(27, 49, 31, .09);
+      }
+      .hero-copy { padding-bottom: 0; }
+      .eyebrow {
+        border-color: #e0ead8;
+        background: #f1f7e9;
+        color: #42633e;
+        letter-spacing: .12em;
+      }
+      .eyebrow::before { background: #6ea44c; }
+      .hero-status { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+      .beta-label {
+        margin-left: 0;
+        padding: 8px 10px;
+        border-radius: 999px;
+        background: #fff7e9;
+        color: #876622;
+        font-size: 9px;
+        letter-spacing: .1em;
+        white-space: nowrap;
+      }
+      h1 { max-width: 500px; font-size: clamp(48px, 5.2vw, 70px); }
+      .hero h1 span { color: #477747; }
+      .hero-lede { max-width: 430px; color: #657166; font-size: 15px; }
+      .button { border-radius: 999px; transition: transform .24s cubic-bezier(.2,.8,.2,1), background-color .24s ease, border-color .24s ease, box-shadow .24s ease; }
+      .button:hover { transform: translateY(-2px); }
+      .button-primary { background: var(--forest); color: #fff; box-shadow: 0 8px 18px rgba(16,37,27,.12); }
+      .button-primary:hover { background: #244631; box-shadow: 0 12px 24px rgba(16,37,27,.17); }
+      .button-quiet { border-color: #dce5d8; color: #304232; }
+      .button-quiet:hover { border-color: #a9bea0; background: #f7faf4; }
+      .hero-footnote { color: #758176; }
+      .trust-row { color: #637064; }
+      .trust-row span::before { color: #5d8f48; }
+      .product-window {
+        padding: 11px;
+        border-color: rgba(15,35,23,.12);
+        border-radius: 19px;
+        background: #17231a;
+        box-shadow: 0 34px 75px rgba(23, 45, 28, .2);
+        transform: perspective(1400px) rotateY(-2.5deg) rotateX(1deg);
+      }
+      .window-content { min-height: 370px; grid-template-columns: 1fr 146px; }
+      .video-frame { min-height: 208px; }
+      .window-caption { color: #718273; }
+      .section { padding-block: 104px; }
+      .section-heading h2 { font-size: clamp(34px, 4vw, 48px); }
+      .feature-grid { gap: 16px; }
+      .feature-card {
+        min-height: 220px;
+        padding: 26px;
+        border-radius: 17px;
+        transition: transform .28s cubic-bezier(.2,.8,.2,1), border-color .28s ease, box-shadow .28s ease;
+      }
+      .feature-card:hover {
+        transform: translateY(-5px);
+        border-color: #cedbc7;
+        box-shadow: 0 18px 34px rgba(31, 56, 34, .08);
+      }
+      .feature-icon { border-radius: 12px; }
+      .workflow { border: 1px solid #e0e9dc; background: #edf3e9; }
+      .step-number { box-shadow: 0 5px 12px rgba(16,37,27,.12); }
+      .privacy-card { border-color: #e3e9df; box-shadow: 0 12px 30px rgba(31,56,34,.035); }
+      .downloads { padding-top: 40px; }
+      .download-grid { gap: 16px; }
+      .download-card {
+        min-height: 238px;
+        padding: 23px;
+        border-radius: 17px;
+        transition: transform .28s cubic-bezier(.2,.8,.2,1), border-color .28s ease, box-shadow .28s ease;
+      }
+      .download-card:hover {
+        transform: translateY(-4px);
+        border-color: #cfdbca;
+        box-shadow: 0 18px 34px rgba(31,56,34,.08);
+      }
+      .download-primary { background: var(--forest); }
+      .download-primary:hover { background: #244631; }
+      .mac-warning { border-radius: 12px; }
+      .beta-note { border-radius: 0 10px 10px 0; }
+      footer { margin-top: 40px; }
+      .motion-ready .hero-copy > *,
+      .motion-ready .product-window,
+      .motion-ready .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      .motion-ready .hero-copy > * { animation: rise-in .62s cubic-bezier(.2,.8,.2,1) forwards; }
+      .motion-ready .hero-copy > :nth-child(2) { animation-delay: .08s; }
+      .motion-ready .hero-copy > :nth-child(3) { animation-delay: .16s; }
+      .motion-ready .hero-copy > :nth-child(4) { animation-delay: .24s; }
+      .motion-ready .hero-copy > :nth-child(5) { animation-delay: .32s; }
+      .motion-ready .hero-copy > :nth-child(6) { animation-delay: .4s; }
+      .motion-ready .product-window { animation: rise-in .78s cubic-bezier(.2,.8,.2,1) .18s forwards; }
+      .motion-ready .reveal.is-visible { animation: rise-in .62s cubic-bezier(.2,.8,.2,1) forwards; }
+      .motion-ready .reveal.is-visible:nth-child(2) { animation-delay: .08s; }
+      .motion-ready .reveal.is-visible:nth-child(3) { animation-delay: .16s; }
+      @keyframes rise-in {
+        to { opacity: 1; transform: translateY(0); }
+      }
       @media (max-width: 900px) {
         .hero { grid-template-columns: 1fr; gap: 42px; padding: 48px 40px 58px; }
         .hero-copy { max-width: 650px; }
@@ -263,7 +378,7 @@
         .feature-grid, .download-grid { grid-template-columns: repeat(2, 1fr); }
       }
       @media (max-width: 620px) {
-        .shell { width: min(100% - 30px, 1160px); }
+        .shell { width: min(100% - 30px, 1240px); }
         .site-header { height: 68px; }
         .nav-links { gap: 12px; }
         .nav-links a:not(.header-cta) { display: none; }
@@ -292,7 +407,15 @@
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        *, *::before, *::after { transition-duration: .01ms !important; }
+        *, *::before, *::after {
+          animation-duration: .01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: .01ms !important;
+        }
+        .motion-ready .hero-copy > *,
+        .motion-ready .product-window,
+        .motion-ready .reveal { opacity: 1; transform: none; }
       }
     </style>
   </head>
@@ -313,7 +436,7 @@
       <main>
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <span class="eyebrow">Long-form to vertical</span><span class="beta-label">Beta · Early access</span>
+            <div class="hero-status"><span class="eyebrow">Long-form to vertical</span><span class="beta-label">Beta · Early access</span></div>
             <h1 id="hero-title">Make the whole story <span>the highlight.</span></h1>
             <p class="hero-lede">Find the moments that matter across a full event. Shape them into a story, add captions, and export a polished vertical recap.</p>
             <div class="hero-actions">
@@ -356,7 +479,7 @@
           </div>
         </section>
 
-        <section class="section" id="features" aria-labelledby="features-title">
+        <section class="section reveal" id="features" aria-labelledby="features-title">
           <div class="section-heading">
             <span class="section-kicker">Made for the moments between the big moments</span>
             <h2 id="features-title">From hours of footage to a story worth sharing.</h2>
@@ -381,7 +504,7 @@
           </div>
         </section>
 
-        <section class="workflow" id="workflow" aria-labelledby="workflow-title">
+        <section class="workflow reveal" id="workflow" aria-labelledby="workflow-title">
           <div class="section-heading">
             <span class="section-kicker">A simple creative loop</span>
             <h2 id="workflow-title">Your footage in. Your recap out.</h2>
@@ -394,13 +517,13 @@
           </div>
         </section>
 
-        <section class="privacy-card" aria-label="Local AI options">
+        <section class="privacy-card reveal" aria-label="Local AI options">
           <span class="privacy-icon" aria-hidden="true">⌂</span>
           <div><h3>Choose how you analyze</h3><p>Use connected AI services, downloadable local models, or offline signal analysis where available. Local options keep that analysis on your computer.</p></div>
           <span class="privacy-tag">Your workflow, your choice</span>
         </section>
 
-        <section class="section downloads" id="downloads" aria-labelledby="downloads-title">
+        <section class="section downloads reveal" id="downloads" aria-labelledby="downloads-title">
           <div class="downloads-header">
             <div class="section-heading">
               <span class="section-kicker">Try the early-access build</span>
@@ -429,7 +552,7 @@
               <div class="download-state" id="mac-intel-state" aria-live="polite">Checking latest release…</div>
             </article>
           </div>
-          <div class="mac-warning"><span aria-hidden="true">!</span><span><strong>macOS beta note:</strong> When published, Mac installers will be unsigned and not notarized. macOS may show a security warning. Only install beta software if you are comfortable testing unfinished software.</span></div>
+          <div class="mac-warning"><span aria-hidden="true">!</span><span><strong>macOS beta note:</strong> Current Mac installers are unsigned and not notarized. macOS may show a security warning. Only install beta software if you are comfortable testing unfinished software.</span></div>
           <a class="releases-link" id="all-releases" href="https://github.com/Sofiane2025-15/gpj-short-studio-downloads/releases">Browse all releases and notes <span aria-hidden="true">→</span></a>
           <p class="beta-note"><strong>Early access — not a stable release.</strong> Features may change, and bugs or data loss are possible. Keep your original footage and back up important projects. Feedback is welcome through the public release page.</p>
         </section>
@@ -444,6 +567,22 @@
     </footer>
     <script>
       (() => {
+        document.documentElement.classList.add("motion-ready");
+        const revealItems = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window) {
+          const revealObserver = new IntersectionObserver((entries, observer) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            }
+          }, { threshold: 0.12 });
+          revealItems.forEach((item) => revealObserver.observe(item));
+        } else {
+          revealItems.forEach((item) => item.classList.add("is-visible"));
+        }
+
         const repository = "Sofiane2025-15/gpj-short-studio-downloads";
         const releasesUrl = `https://github.com/${repository}/releases`;
         const latestUrl = `https://api.github.com/repos/${repository}/releases/latest`;

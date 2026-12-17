@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b09" />
+    <meta name="description" content="Turn long events into professional vertical recaps with local AI, GPU-accelerated rendering, and offline analysis." />
+    <title>GPJ Short Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #080b09;
+        --panel: #101510;
+        --text: #f4f7f4;
+        --muted: #9da79f;
+        --line: rgba(255, 255, 255, 0.09);
+        --green: #7fe7af;
+        --lime: #c8ef78;
+        --ink: #08100c;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "DM Sans", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 78% 12%, rgba(89, 210, 151, 0.12), transparent 26rem),
+          radial-gradient(circle at 16% 72%, rgba(200, 239, 120, 0.06), transparent 22rem),
+          var(--bg);
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.16;
+        background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: linear-gradient(to bottom, black, transparent 85%);
+      }
+      a { color: inherit; text-decoration: none; }
+      .shell { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+      nav {
+        height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand { display: flex; align-items: center; gap: 11px; font-family: "Manrope", sans-serif; font-weight: 800; }
+      .mark {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        color: var(--ink);
+        background: linear-gradient(135deg, var(--lime), #5fbd93);
+        box-shadow: 0 10px 35px rgba(127, 231, 175, 0.18);
+        font-size: 20px;
+      }
+      .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: 14px; }
+      .nav-links a:hover { color: var(--text); }
+      .hero {
+        min-height: 650px;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+        gap: 58px;
+        padding-block: 76px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(127, 231, 175, 0.22);
+        background: rgba(127, 231, 175, 0.07);
+        color: var(--green);
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 16px var(--green); }
+      h1 {
+        max-width: 720px;
+        margin: 22px 0 18px;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(48px, 7vw, 82px);
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+      }
+      .gradient { color: transparent; background: linear-gradient(100deg, var(--green), var(--lime)); background-clip: text; -webkit-background-clip: text; }
+      .lede { max-width: 610px; color: var(--muted); font-size: clamp(18px, 2vw, 21px); line-height: 1.65; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+      .button {
+        min-height: 54px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border-radius: 13px;
+        padding: 0 20px;
+        font-weight: 700;
+        transition: 180ms ease;
+      }
+      .button.primary { color: var(--ink); background: var(--lime); box-shadow: 0 14px 45px rgba(200, 239, 120, 0.12); }
+      .button.primary:hover { transform: translateY(-2px); background: #dafb94; }
+      .button.secondary { border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+      .button.secondary:hover { border-color: rgba(127,231,175,.35); background: rgba(127,231,175,.05); }
+      .platform-note { margin-top: 14px; color: #737e76; font-size: 12px; }
+      .preview {
+        position: relative;
+        min-height: 520px;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: linear-gradient(145deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+        box-shadow: 0 40px 100px rgba(0,0,0,.38);
+        padding: 18px;
+        overflow: hidden;
+      }
+      .preview::after {
+        content: "";
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        right: -90px;
+        bottom: -90px;
+        border-radius: 50%;
+        background: rgba(127,231,175,.12);
+        filter: blur(30px);
+      }
+      .preview-bar { height: 42px; display: flex; align-items: center; gap: 7px; border-bottom: 1px solid var(--line); }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: #424941; }
+      .canvas {
+        position: absolute;
+        inset: 70px 70px 48px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(127,231,175,.16);
+        border-radius: 22px;
+        background:
+          linear-gradient(135deg, rgba(127,231,175,.12), transparent 45%),
+          linear-gradient(145deg, #1a241e, #0b0f0c);
+        box-shadow: inset 0 0 80px rgba(0,0,0,.25);
+      }
+      .canvas-phone {
+        position: relative;
+        width: 220px;
+        height: 390px;
+        border-radius: 20px;
+        border: 1px solid rgba(255,255,255,.13);
+        background:
+          linear-gradient(180deg, transparent 48%, rgba(8,11,9,.86) 48%),
+          radial-gradient(circle at 55% 42%, rgba(200,239,120,.28), transparent 12%),
+          linear-gradient(145deg, #26382e, #111711);
+        box-shadow: 0 24px 60px rgba(0,0,0,.45);
+      }
+      .canvas-phone::before {
+        content: "THE MOMENT";
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: 54px;
+        font-family: "Manrope", sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1;
+        text-align: center;
+        letter-spacing: -0.04em;
+      }
+      .canvas-phone::after { content: "GPJ · EVENT RECAP"; position: absolute; left: 0; right: 0; bottom: 24px; color: var(--green); font-size: 8px; text-align: center; letter-spacing: .18em; }
+      .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-bottom: 90px; }
+      .feature { min-height: 190px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.018); padding: 24px; }
+      .feature-num { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+      .feature h2 { margin: 28px 0 8px; font-family: "Manrope", sans-serif; font-size: 20px; }
+      .feature p { margin: 0; color: var(--muted); line-height: 1.65; }
+      footer { border-top: 1px solid var(--line); padding-block: 28px; color: #7b867e; font-size: 13px; }
+      footer .shell { display: flex; justify-content: space-between; gap: 20px; }
+      @media (max-width: 900px) {
+        .hero { grid-template-columns: 1fr; padding-top: 56px; }
+        .preview { min-height: 460px; }
+        .features { grid-template-columns: 1fr; }
+        .nav-links { display: none; }
+      }
+      @media (max-width: 520px) {
+        .shell { width: min(100% - 28px, 1180px); }
+        h1 { font-size: 50px; }
+        .preview { min-height: 390px; }
+        .canvas { inset: 58px 28px 36px; }
+        .canvas-phone { width: 176px; height: 310px; }
+        footer .shell { flex-direction: column; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <nav>
+        <a class="brand" href="#" aria-label="GPJ Short Studio home"><span class="mark">GPJ</span><span>Short Studio</span></a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="https://github.com/Sofiane2025-15/gpj-short-studio">Source</a>
+          <a href="https://github.com/Sofiane2025-15/gpj-short-studio/releases/latest">Releases</a>
+        </div>
+      </nav>
+      <main>
+        <section class="hero">
+          <div>
+            <span class="eyebrow">Long-form to vertical</span>
+            <h1>Every event.<br/><span class="gradient">One perfect recap.</span></h1>
+            <p class="lede">Find the strongest moments across a full event, shape their rhythm, and export polished 9:16 recaps with local AI and GPU-ready rendering.</p>
+            <div class="actions">
+              <a class="button primary" href="https://github.com/Sofiane2025-15/gpj-short-studio/releases/latest">
+                <span>Download for Windows</span><span>↗</span>
+              </a>
+              <a class="button secondary" href="https://github.com/Sofiane2025-15/gpj-short-studio">View source</a>
+            </div>
+            <p class="platform-note">Windows installer · macOS builds via GitHub Releases · No account required</p>
+          </div>
+          <div class="preview" aria-label="GPJ Short Studio product preview">
+            <div class="preview-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="canvas"><div class="canvas-phone"></div></div>
+          </div>
+        </section>
+        <section class="features" id="features">
+          <article class="feature"><span class="feature-num">01 / RECAP</span><h2>Full-event rhythm</h2><p>Open, build, peak, react, and finish with a chronological recap sequence that stays editable.</p></article>
+          <article class="feature"><span class="feature-num">02 / LOCAL AI</span><h2>Private by design</h2><p>Run downloaded local models and offline loudness analysis on your own computer.</p></article>
+          <article class="feature"><span class="feature-num">03 / EXPORT</span><h2>GPU-ready output</h2><p>Render 1080×1920 vertical videos with hardware encoders and a reliable CPU fallback.</p></article>
+        </section>
+      </main>
+    </div>
+    <footer>
+      <div class="shell"><span>© 2026 GPJ Short Studio</span><span>Built for events, stories, and standout moments.</span></div>
+    </footer>
+  </body>
+</html>

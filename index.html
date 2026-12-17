@@ -365,18 +365,18 @@
             radial-gradient(circle at 50% 32%, rgba(174,236,105,.08), transparent 30%),
             #080d0a;
         }
-        .site-header { position: relative; inset: auto; display: flex; height: 74px; flex: 0 0 74px; align-items: center; justify-content: space-between; }
+        .site-header { position: relative; inset: auto; width: 100%; height: 74px; flex: 0 0 74px; align-items: center; justify-content: space-between; margin: 0; border-radius: 12px; }
         .brand { position: static; gap: 8px; font-size: 17px; }
         .brand-mark { width: 25px; height: 25px; }
         .nav-links, .header-secondary { display: none; }
-        .header-actions { position: static; }
-        .header-primary { width: 96px; height: 38px; font-size: 13px; }
+        .header-actions { display: none; }
+        .header-primary { width: 96px; min-width: 96px; height: 38px; font-size: 12px; }
         .hero-copy { position: relative; inset: auto; min-height: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 28px; }
         .beta-badge { position: static; width: auto; max-width: 100%; height: 34px; padding-inline: 14px; transform: none; font-size: 11px; }
-        .hero-title { position: static; width: min(100%, 620px); margin: 23px 0 12px; font-size: clamp(38px, 8.5vw, 56px); line-height: 1.02; letter-spacing: -.04em; }
-        .hero-title span { letter-spacing: -.03em; }
-        .hero-subline { position: static; width: min(100%, 430px); margin: 0 auto; transform: none; font-size: 14px; line-height: 1.65; }
-        .hero-subline br { display: none; }
+        .hero-title { position: static; width: 350px; max-width: 100%; margin: 23px 0 12px; font-size: 24px; line-height: 1.08; letter-spacing: -.04em; overflow-wrap: normal; }
+        .hero-title span { white-space: nowrap; letter-spacing: -.03em; }
+        .hero-subline { position: static; width: 350px; max-width: 100%; margin: 0 auto; transform: none; font-size: 11.5px; line-height: 1.5; }
+        .hero-subline br { display: block; }
         .hero-actions { position: static; width: 100%; flex-direction: column; align-items: center; flex-wrap: nowrap; margin-top: 20px; }
         .hero-action { width: 220px; height: 46px; font-size: 13px; }
         .hero-proof { position: static; width: 100%; flex-wrap: wrap; justify-content: center; gap: 7px 12px; margin-top: 12px; transform: none; font-size: 8px; }
@@ -444,8 +444,8 @@
 
         <div class="hero-copy">
           <span class="beta-badge hero-enter">GPJ Short Studio 2.0 — AI recap sequencing</span>
-          <h1 class="hero-title hero-enter" id="hero-title">A calmer way to find<span>the story in your footage</span></h1>
-          <p class="hero-subline hero-enter">Skip the scrubbing. GPJ Short Studio extracts strong moments and<br /> sequences them into cohesive cinematic recaps—opening to close, in minutes.</p>
+          <h1 class="hero-title hero-enter" id="hero-title"><span>A calmer way to find</span><span>the story in your footage</span></h1>
+          <p class="hero-subline hero-enter">Find the moments that matter. Shape your story and export<br /> a polished vertical recap—in minutes.</p>
         </div>
 
         <div class="hero-actions hero-enter">

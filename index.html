@@ -305,12 +305,21 @@
       .trust-row { color: #637064; }
       .trust-row span::before { color: #5d8f48; }
       .product-window {
-        padding: 11px;
-        border-color: rgba(15,35,23,.12);
-        border-radius: 19px;
-        background: #17231a;
-        box-shadow: 0 34px 75px rgba(23, 45, 28, .2);
-        transform: perspective(1400px) rotateY(-2.5deg) rotateX(1deg);
+        display: flex;
+        align-items: center;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        transform: none;
+      }
+      .product-window img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 18px;
+        filter: drop-shadow(0 28px 38px rgba(23, 45, 28, .16));
       }
       .window-content { min-height: 370px; grid-template-columns: 1fr 146px; }
       .video-frame { min-height: 208px; }
@@ -387,13 +396,7 @@
         h1 { font-size: clamp(42px, 12vw, 57px); }
         .hero-lede { font-size: 14px; }
         .hero-actions .button { min-height: 45px; padding-inline: 13px; font-size: 11px; }
-        .product-window { padding: 7px; }
-        .window-content { min-height: 280px; grid-template-columns: 1fr 102px; }
-        .editor-main { padding: 9px; }
-        .editor-side { padding: 10px 7px; }
-        .video-frame { min-height: 140px; }
-        .moment { gap: 5px; padding: 4px; }
-        .moment-thumb { width: 27px; min-width: 27px; height: 26px; }
+        .product-window { width: 100%; }
         .section { padding-block: 68px; }
         .feature-grid, .download-grid { grid-template-columns: 1fr; }
         .feature-card { min-height: 170px; }
@@ -452,30 +455,7 @@
           </div>
 
           <div class="product-window" role="img" aria-label="Illustration of the GPJ Short Studio video editor with event footage, detected moments, and an editable timeline">
-            <div class="window-top">
-              <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span>GPJ Short Studio · Recap editor</span>
-              <span>● Saved</span>
-            </div>
-            <div class="window-content">
-              <div class="editor-main">
-                <div class="editor-toolbar"><strong>Summer Festival Recap</strong><span>00:42 / 01:18</span><span class="editor-tools" aria-hidden="true"><span></span><span></span><span></span></span></div>
-                <div class="video-frame"><span class="play-button" aria-hidden="true">▶</span><span class="frame-caption">A moment worth keeping</span><span class="frame-time">00:42</span></div>
-                <div class="timeline" aria-hidden="true">
-                  <div class="timeline-ruler"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
-                  <div class="track track-video"><span class="track-cuts"></span><span class="playhead"></span></div>
-                  <div class="track track-audio"></div>
-                </div>
-              </div>
-              <aside class="editor-side">
-                <div class="side-title">Strong moments <span>04</span></div>
-                <div class="moment"><span class="moment-thumb"></span><span class="moment-copy">Crowd arrives<span>00:08 · opening</span></span></div>
-                <div class="moment"><span class="moment-thumb"></span><span class="moment-copy">Big reaction<span>00:31 · peak</span></span></div>
-                <div class="moment"><span class="moment-thumb"></span><span class="moment-copy">Final encore<span>00:54 · close</span></span></div>
-                <div class="side-foot"><strong>Recap sequence</strong>Opening → build → peak → close</div>
-              </aside>
-            </div>
-            <span class="window-caption">A calmer way to find the story in your footage.</span>
+            <img src="assets/gpj-editor-hero.png" alt="GPJ Short Studio recap editor showing a festival timeline, strong moments, and export controls" />
           </div>
         </section>
 

@@ -15,10 +15,11 @@ GPJ Short Studio is a desktop video editor for finding standout moments in long 
 | Platform | Availability | Download |
 | --- | --- | --- |
 | **Windows 10/11 (x64)** | Available — Beta v1.0.1 | [Download installer](https://github.com/Sofiane2025-15/gpj-short-studio-downloads/releases/download/v1.0.1/GPJ-Short-Studio-Setup-1.0.1-x64.exe) |
-| **macOS (Apple Silicon / Intel)** | Installers not published yet | [Check releases](https://github.com/Sofiane2025-15/gpj-short-studio-downloads/releases) |
+| **macOS — Apple Silicon (arm64)** | Available — Beta v1.0.1 | [DMG](https://github.com/Sofiane2025-15/gpj-short-studio-downloads/releases/download/v1.0.1/GPJ-Short-Studio-1.0.1-arm64.dmg) · [ZIP](https://github.com/Sofiane2025-15/gpj-short-studio-downloads/releases/download/v1.0.1/GPJ-Short-Studio-1.0.1-arm64.zip) |
+| **macOS — Intel (x64)** | Available — Beta v1.0.1 | [DMG](https://github.com/Sofiane2025-15/gpj-short-studio-downloads/releases/download/v1.0.1/GPJ-Short-Studio-1.0.1-x64.dmg) · [ZIP](https://github.com/Sofiane2025-15/gpj-short-studio-downloads/releases/download/v1.0.1/GPJ-Short-Studio-1.0.1-x64.zip) |
 | **Linux** | No public installer yet | [Check releases](https://github.com/Sofiane2025-15/gpj-short-studio-downloads/releases) |
 
-No GitHub account is required to download public release assets. macOS and Linux availability will be updated here when packages are published.
+No GitHub account is required to download public release assets. The macOS beta packages are unsigned and not notarized, so macOS may show a security warning. No Linux installer is published yet.
 
 ## About the project
 
